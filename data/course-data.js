@@ -9,7 +9,7 @@ const courses = [
 		title: "Functional Programming",
 		description:
 			"Learn the core concepts of functional programming and how to apply them in JavaScript",
-		image: "../img/courses/functional.jpg",
+		image: "../images/courses/functional.jpg",
 		duration: "4 hours",
 		level: "Intermediate",
 		subject: "Technology",
@@ -128,7 +128,7 @@ const courses = [
 		title: "Web Development Fundamentals",
 		description:
 			"Build a strong foundation in HTML, CSS, and JavaScript with practical examples",
-		image: "../img/courses/web-dev.jpg", // Corrected path relative to HTML
+		image: "../images/courses/web-dev.jpg", // Corrected path relative to HTML
 		duration: "6 hours",
 		level: "Beginner",
 		subject: "Technology",
@@ -234,7 +234,7 @@ const courses = [
 		title: "Data Structures and Algorithms",
 		description:
 			"Master the fundamental data structures and algorithms essential for efficient programming",
-		image: "../img/courses/dsa.jpg", // Corrected path relative to HTML
+		image: "../images/courses/dsa.jpg", // Corrected path relative to HTML
 		duration: "8 hours",
 		level: "Advanced",
 		subject: "Technology",
@@ -335,7 +335,7 @@ const courses = [
 		title: "React Fundamentals",
 		description:
 			"Learn how to build modern web applications with React and related technologies",
-		image: "../img/courses/react.jpg", // Corrected path relative to HTML
+		image: "../images/courses/react.jpg", // Corrected path relative to HTML
 		duration: "7 hours",
 		level: "Intermediate",
 		subject: "Technology",
@@ -444,7 +444,7 @@ const courses = [
 		title: "Introduction to Acrylic Painting",
 		description:
 			"Learn the basics of acrylic painting, color mixing, and brush techniques.",
-		image: "../img/courses/painting.jpg", // Example path
+		image: "../images/courses/painting.jpg", // Example path
 		duration: "5 hours",
 		level: "Beginner",
 		subject: "Arts",

@@ -108,9 +108,31 @@ function markCurrentContentComplete() {
 
 // Navigate to next content
 function navigateToNextContent() {
+	console.log(
+		"Navigating to next content. Current index:",
+		currentElementIndex,
+		"Total items:",
+		allContentElements.length
+	);
+
 	if (currentElementIndex < allContentElements.length - 1) {
 		currentElementIndex++;
-		loadContentInModal(allContentElements[currentElementIndex]);
+		const nextItem = allContentElements[currentElementIndex];
+
+		console.log("Loading next content:", {
+			type: nextItem.type,
+			id: nextItem.id,
+			title: nextItem.data.title,
+		});
+
+		// Reset UI state for navigation buttons
+		const nextButton = document.getElementById("next-content-btn");
+		nextButton.classList.add("btn-primary");
+		nextButton.classList.remove("btn-warning");
+		nextButton.innerHTML = 'Next <i class="fas fa-arrow-right ms-2"></i>';
+
+		// Load the next content
+		loadContentInModal(nextItem);
 	}
 }
 
@@ -252,7 +274,7 @@ function loadCourseContent(courseData) {
 		return;
 	}
 
-	// Initialize content elements array
+	// Initialize content elements array - this controls navigation order
 	allContentElements = [];
 
 	// Loop through sections
@@ -260,28 +282,64 @@ function loadCourseContent(courseData) {
 		const sectionElement = createSectionElement(section, sectionIndex);
 		contentContainer.appendChild(sectionElement);
 
-		// Add videos to content elements
+		// Build the sequential content flow correctly
+		// We'll ensure videos and quizzes are interleaved properly
 		if (section.videos && section.videos.length > 0) {
-			section.videos.forEach((video) => {
+			// For debugging
+			console.log(`Processing section ${sectionIndex}: ${section.title}`);
+			console.log(
+				`Found ${section.videos.length} videos and ${
+					section.quiz ? 1 : 0
+				} quiz`
+			);
+
+			// If there's only one video and a quiz, put the quiz after the video
+			if (section.videos.length === 1 && section.quiz) {
 				allContentElements.push({
 					type: "video",
-					id: video.id,
-					data: video,
+					id: section.videos[0].id,
+					data: section.videos[0],
 					section: sectionIndex,
 				});
-			});
-		}
 
-		// Add quiz to content elements
-		if (section.quiz) {
-			allContentElements.push({
-				type: "quiz",
-				id: section.quiz.id,
-				data: section.quiz,
-				section: sectionIndex,
-			});
+				allContentElements.push({
+					type: "quiz",
+					id: section.quiz.id,
+					data: section.quiz,
+					section: sectionIndex,
+				});
+			}
+			// If there are multiple videos and a quiz, position the quiz after all videos
+			else {
+				section.videos.forEach((video) => {
+					allContentElements.push({
+						type: "video",
+						id: video.id,
+						data: video,
+						section: sectionIndex,
+					});
+				});
+
+				if (section.quiz) {
+					allContentElements.push({
+						type: "quiz",
+						id: section.quiz.id,
+						data: section.quiz,
+						section: sectionIndex,
+					});
+				}
+			}
 		}
 	});
+
+	// Log the final navigation sequence for debugging
+	console.log(
+		"Content navigation sequence:",
+		allContentElements.map(
+			(item, idx) =>
+				`${idx}: ${item.type}: ${item.data.title} (section: ${item.section})`
+		)
+	);
 }
 
 // Create a section element
@@ -360,6 +418,7 @@ function createSectionElement(section, index) {
 					type: "video",
 					id: video.id,
 					data: video,
+					section: index,
 				});
 			});
 
@@ -424,6 +483,7 @@ function createSectionElement(section, index) {
 				type: "quiz",
 				id: quiz.id,
 				data: quiz,
+				section: index,
 			});
 		});
 
@@ -452,9 +512,38 @@ function loadContentInModal(contentItem) {
 	// Update current content type
 	currentContentType = contentItem.type;
 
+	// Debug logging for navigation
+	console.log("Loading content:", {
+		type: contentItem.type,
+		id: contentItem.id,
+		index: currentElementIndex,
+		hasPrev: hasPrevElement,
+		hasNext: hasNextElement,
+		total: allContentElements.length,
+	});
+
 	// Enable/disable navigation buttons
 	prevButton.disabled = !hasPrevElement;
 	nextButton.disabled = !hasNextElement;
+
+	// Reset next button appearance to default
+	nextButton.classList.add("btn-primary");
+	nextButton.classList.remove("btn-warning");
+	nextButton.innerHTML = 'Next <i class="fas fa-arrow-right ms-2"></i>';
+
+	// If next content is a quiz, update next button appearance
+	if (hasNextElement) {
+		const nextContentIndex = currentElementIndex + 1;
+		if (nextContentIndex < allContentElements.length) {
+			const nextContent = allContentElements[nextContentIndex];
+			if (nextContent && nextContent.type === "quiz") {
+				nextButton.classList.add("btn-warning");
+				nextButton.classList.remove("btn-primary");
+				nextButton.innerHTML =
+					'Continue to Quiz <i class="fas fa-question-circle ms-2"></i>';
+			}
+		}
+	}
 
 	// Handle mark complete button
 	const isCompleted = window.ProgressTracker.isContentCompleted(
@@ -754,18 +843,46 @@ function onPlayerStateChange(event) {
 			window.ProgressTracker.getCourseProgress(courseId)
 		);
 
-		// Enable next button if available
+		// Find next content
 		if (hasNextElement) {
-			document.getElementById("next-content-btn").disabled = false;
+			const nextContentIndex = currentElementIndex + 1;
+			const nextContent = allContentElements[nextContentIndex];
 
-			// Show "Next" prompt
+			// Check if next content is a quiz
+			const isQuizNext = nextContent && nextContent.type === "quiz";
+
+			// Enable next button
+			const nextButton = document.getElementById("next-content-btn");
+			nextButton.disabled = false;
+
+			// Add visual emphasis to the next button if it's a quiz
+			if (isQuizNext) {
+				nextButton.classList.add("btn-warning");
+				nextButton.classList.remove("btn-primary");
+				nextButton.innerHTML =
+					'Continue to Quiz <i class="fas fa-question-circle ms-2"></i>';
+			} else {
+				nextButton.classList.add("btn-primary");
+				nextButton.classList.remove("btn-warning");
+				nextButton.innerHTML =
+					'Next Video <i class="fas fa-arrow-right ms-2"></i>';
+			}
+
+			// Show appropriate "Next" prompt
 			const contentContainer = document.getElementById(
 				"modal-content-container"
 			);
 			const nextPrompt = document.createElement("div");
 			nextPrompt.className = "alert alert-success mt-3";
-			nextPrompt.innerHTML =
-				'<i class="fas fa-check-circle me-2"></i>Video completed! Ready for next content?';
+
+			if (isQuizNext) {
+				nextPrompt.innerHTML =
+					'<i class="fas fa-check-circle me-2"></i><strong>Video completed!</strong> Please continue to the quiz to test your knowledge.';
+			} else {
+				nextPrompt.innerHTML =
+					'<i class="fas fa-check-circle me-2"></i>Video completed! Ready for next content?';
+			}
+
 			contentContainer.appendChild(nextPrompt);
 		}
 	}

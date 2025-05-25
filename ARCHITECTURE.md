@@ -38,40 +38,29 @@ graph TD
 The eVidya platform follows a component-based architecture with distinct modules handling specific functionality.
 
 ```mermaid
-graph TB
-    subgraph Frontend
-        UI[User Interface Layer]
-        BL[Business Logic Layer]
-        DL[Data Access Layer]
-    end
-
-    subgraph External
-        YT[YouTube API]
-        LS[Local Storage]
-    end
-
-    UI -->|User Actions| BL
-    BL -->|Data Requests| DL
-    DL -->|Storage| LS
-    BL -->|Video Playback| YT
-
-    subgraph "UI Components"
-        HP[Home Page]
-        CL[Course Listing]
-        CD[Course Details]
-        VP[Video Player]
-        QZ[Quiz Component]
-        NAV[Navigation]
-    end
-
-    UI --- HP
-    UI --- CL
-    UI --- CD
-    UI --- VP
-    UI --- QZ
-    UI --- NAV
-
-    class Frontend,External,UI,BL,DL,YT,LS,HP,CL,CD,VP,QZ,NAV node
+---
+config:
+  layout: fixed
+  look: classic
+  theme: mc
+---
+flowchart TB
+    UI["User Interface Layer"] -- User Actions --> BL["Business Logic Layer"]
+    BL -- Data Requests --> DL["Data Access Layer"]
+    DL -- Storage --> LS["Local Storage"]
+    BL -- Video Playback --> YT["YouTube API"]
+    UI --- HP["Home Page"] & CL["Course Listing"] & VP["Video Player"] & QZ["Quiz Component"] & NAV["Navigation"] & CD["Course Details"]
+     UI:::node
+     BL:::node
+     DL:::node
+     LS:::node
+     YT:::node
+     HP:::node
+     CL:::node
+     VP:::node
+     QZ:::node
+     NAV:::node
+     CD:::node
 ```
 
 ## Data Flow
