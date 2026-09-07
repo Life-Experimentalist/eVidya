@@ -1,0 +1,28 @@
+{
+	"$schema": "https://vkrishna04.me/schemas/project-manifest.schema.json",
+	"manifestVersion": 2,
+	"tagline": "A JSON-defined learning platform that runs entirely in the browser.",
+	"summary": "An interactive tech learning platform with course content, YouTube video lessons, quizzes and progress tracking, built in vanilla JavaScript with no server and no database: courses are static data definitions and progress lives in localStorage. Adding a course means writing data, not code, and that JSON-first approach later shaped this portfolio's own settings-driven design.",
+	"status": "complete",
+	"icon": "FaGraduationCap",
+	"readme": true,
+	"technologies": [
+		"JavaScript",
+		"Bootstrap",
+		"YouTube IFrame API"
+	],
+	"tags": [
+		"education",
+		"learning-platform",
+		"client-side",
+		"json"
+	],
+	"highlights": [
+		"Runs with no server and no database: course data is static files, progress is localStorage.",
+		"Courses, videos and quizzes are all defined as data, so new content needs no code changes.",
+		"Tracks progress across courses and resumes where the learner left off."
+	],
+	"links": {
+		"repo": "https://github.com/Life-Experimentalist/eVidya"
+	}
+}
