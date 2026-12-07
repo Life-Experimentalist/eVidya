@@ -64,3 +64,7 @@ To work on this project locally:
 - Consolidated course data in the data directory
 - Created comprehensive architecture documentation
 - Simplified the client-side code for better maintainability
+
+---
+
+Built by [Krishna GSVV](https://vkrishna04.me). Project page: [vkrishna04.me/projects/evidya](https://vkrishna04.me/projects/evidya).
