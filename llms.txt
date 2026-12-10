@@ -1,0 +1,10 @@
+# eVidya
+
+> eVidya is a learning platform for tech courses that runs entirely in the browser.
+
+It offers course content, YouTube video lessons, quizzes and progress tracking. It is written in vanilla JavaScript with no server and no database: courses are static data files and progress is kept in the browser's localStorage.
+
+## Links
+
+- [Live site](https://evidya.vkrishna04.me/)
+- [GitHub repository](https://github.com/Life-Experimentalist/eVidya)
