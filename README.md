@@ -67,4 +67,8 @@ To work on this project locally:
 
 ---
 
+Live site: https://evidya.vkrishna04.me/
+
+More projects: https://vkrishna04.me/projects
+
 Built by [Krishna GSVV](https://vkrishna04.me). Project page: [vkrishna04.me/projects/evidya](https://vkrishna04.me/projects/evidya).
