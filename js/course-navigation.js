@@ -237,7 +237,9 @@ function loadCourseData(courseId) {
 		console.log("Found course data:", courseData);
 
 		if (!courseData) {
-			showError(`Course with ID ${courseId} not found.`);
+			showError(
+				`Course with ID ${String(courseId).replace(/[^\w-]/g, "")} not found.`
+			);
 			return;
 		}
 
