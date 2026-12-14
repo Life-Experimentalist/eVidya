@@ -186,7 +186,7 @@ function initCoursePage() {
 	// Get the courseId from URL parameters
 	const urlParams = new URLSearchParams(window.location.search);
 	courseId =
-		urlParams.get("courseId") || localStorage.getItem("selectedCourseId");
+		urlParams.get("courseId") || urlParams.get("id") || localStorage.getItem("selectedCourseId");
 
 	if (!courseId) {
 		showError(

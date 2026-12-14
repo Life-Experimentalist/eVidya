@@ -3,7 +3,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 	// Get the course ID from URL parameters
 	const urlParams = new URLSearchParams(window.location.search);
-	const courseId = urlParams.get("id");
+	const courseId = urlParams.get("id") || urlParams.get("courseId");
 
 	// If no course ID in URL, try to get from localStorage
 	const selectedCourseId =
